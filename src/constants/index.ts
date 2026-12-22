@@ -34,10 +34,11 @@ import {
 } from "../assets";
 
 export const navLinks: TNavLink[] = [
-  { id: "about",    title: "About"    },
-  { id: "work",     title: "Experience" },
+  { id: "services", title: "Services" },
   { id: "projects", title: "Projects" },
-  { id: "tech",     title: "Stack"    },
+  { id: "about",    title: "About" },
+  { id: "work",     title: "Experience" },
+  { id: "tech",     title: "Stack" },
   { id: "contact",  title: "Contact"  },
 ];
 

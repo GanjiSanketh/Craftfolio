@@ -40,9 +40,9 @@ type TConfig = {
 
 export const config: TConfig = {
   html: {
-    title: "Sanketh G | Full Stack Developer",
+    title: "Sanketh Ganji | Software Development, QA & Automation",
     fullName: "Sanketh G",
-    email: "gsanketh7121@mail.com",
+    email: "gsanketh7121@gmail.com",
   },
 
   hero: {
@@ -66,7 +66,7 @@ export const config: TConfig = {
       },
       message: {
         span: "Your Message",
-        placeholder: "What do you want to say?",
+        placeholder: "What are you building, testing or automating?",
       },
     },
   },

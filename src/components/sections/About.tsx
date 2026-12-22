@@ -18,14 +18,14 @@ const FEATURES = [
   },
   {
     icon: "◈",
-    title: "Enterprise Systems",
-    description: "Large-scale applications built to serve thousands of users with reliability and performance.",
+    title: "Software Testing & QA",
+    description: "Manual and automated regression testing, API validation, performance testing, and actionable defect reports.",
     accent: "#8B5CF6",
   },
   {
     icon: "◻",
-    title: "Database Architecture",
-    description: "Schema design and query optimization for complex business logic in relational databases.",
+    title: "Business Automation",
+    description: "Workflow automation, approval systems, integrations and reporting that reduce repetitive manual work.",
     accent: "#A855F7",
   },
   {
@@ -37,10 +37,10 @@ const FEATURES = [
 ];
 
 const HIGHLIGHTS = [
-  { label: "Specialization", value: "Full Stack Dev" },
+  { label: "Specialization", value: "Development & QA" },
   { label: "Current Role", value: "GTET — Hyderabad" },
   { label: "Education", value: "B.Tech Computer Science" },
-  { label: "Status", value: "Open to Work 🟢" },
+  { label: "Status", value: "Open to projects" },
 ];
 
 const About = () => {
@@ -76,13 +76,10 @@ const About = () => {
           <div ref={linesRef} className="space-y-4 mb-10">
             <p className="bio-line text-secondary text-[16px] leading-[1.8]" style={{ opacity: 0 }}>
               I'm a Software Engineer with 3+ years of experience building enterprise applications
-              that drive real business outcomes. I specialize in the Angular + .NET Core + PostgreSQL
-              stack, with additional experience in Flutter for cross-platform mobile development.
+              using Angular, .NET Core, PostgreSQL and Flutter. I also work with manual and automated testing, API testing, performance testing, and AI-assisted development.
             </p>
             <p className="bio-line text-secondary text-[16px] leading-[1.8]" style={{ opacity: 0 }}>
-              Currently at Greater Than Educational Technologies, I've built systems serving 5,000+
-              employees — from HRMS portals to complex approval management workflows. I care deeply
-              about clean architecture, maintainable code, and software that actually solves problems.
+              My enterprise experience spans HR systems and approval workflows. I focus on maintainable software, reliable releases, and solving real business problems.
             </p>
           </div>
 

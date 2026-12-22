@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { BrowserRouter } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 
 import {
   About,
@@ -11,7 +11,7 @@ import {
   Tech,
   Works,
 } from "./components";
-import Preloader from "./components/layout/Preloader";
+import Services from "./components/sections/Services";
 import { useLenis } from "./hooks/useLenis";
 import { config } from "./constants/config";
 
@@ -21,36 +21,26 @@ function Portfolio() {
   return (
     <div className="relative bg-primary overflow-x-hidden">
       <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <Tech />
-      <Works />
-      <Contact />
+      <main id="main-content">
+        <Hero />
+        <Services />
+        <Works />
+        <About />
+        <Experience />
+        <Tech />
+        <Contact />
+      </main>
     </div>
   );
 }
 
 const App = () => {
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    document.title = config.html.title;
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = isLoaded ? "auto" : "hidden";
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [isLoaded]);
-
+  useEffect(() => { document.title = config.html.title; }, []);
   return (
     <BrowserRouter>
-      <AnimatePresence mode="wait">
-        {!isLoaded && <Preloader onComplete={() => setIsLoaded(true)} />}
-      </AnimatePresence>
-      {isLoaded && <Portfolio />}
+      <MotionConfig reducedMotion="user">
+        <Portfolio />
+      </MotionConfig>
     </BrowserRouter>
   );
 };

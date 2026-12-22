@@ -15,58 +15,82 @@ interface CaseStudy {
   impact: string;
   year: string;
   accentColor: string;
-  sourceLink: string;
+  sourceLink?: string;
 }
 
 const CASE_STUDIES: CaseStudy[] = [
   {
-    id: "01",
-    name: "Nspira Employee Self Service Portal",
-    tagline: "Enterprise HRMS · 5,000+ employees",
-    description:
-      "A comprehensive HR management system handling attendance, payroll processing, leave management, and employee lifecycle — deployed organization-wide at Nspira Management Services.",
-    challenge:
-      "Streamline complex HR operations across multiple departments with different approval workflows, compliance requirements, and real-time reporting needs.",
-    solution:
-      "Built a scalable HRMS with Angular frontend and .NET Core backend featuring real-time dashboards, automated multi-level workflows, and Power BI integration.",
-    tech: ["Angular", ".NET Core", "PostgreSQL", "Power BI", "Bootstrap", "REST API"],
-    impact: "5,000+ employees onboarded · 70% reduction in manual HR processing",
-    year: "2024",
-    accentColor: "#6366F1",
-    sourceLink: "https://github.com/",
+    "id": "01",
+    "name": "AutoTestAI",
+    "tagline": "Independent project · AI-assisted QA",
+    "description": "An AI-driven automated testing and defect-management platform under development.",
+    "challenge": "Bring test generation, execution and defect reporting into a structured workflow.",
+    "solution": "Designed a modular ASP.NET Core and React foundation with Playwright workers, human review and an AI provider abstraction.",
+    "tech": [
+      "React",
+      ".NET",
+      "PostgreSQL",
+      "Playwright",
+      "Docker"
+    ],
+    "impact": "Public repository · Foundation and architecture documented",
+    "year": "2026",
+    "accentColor": "#6366F1",
+    "sourceLink": "https://github.com/GanjiSanketh/AutoTestAi"
   },
   {
-    id: "02",
-    name: "NLeader Approval Management System",
-    tagline: "Workflow automation · Multi-level approvals",
-    description:
-      "A configurable approval management system enabling dynamic multi-level hierarchical approvals with real-time notifications and complete audit trails for enterprise processes.",
-    challenge:
-      "Approval hierarchies varied per department with different rules, requiring flexible configuration without code changes and full traceability for compliance.",
-    solution:
-      "Designed a dynamic workflow engine with a visual hierarchy builder, SignalR real-time notifications, and a comprehensive audit trail with export capabilities.",
-    tech: ["Angular", ".NET Core", "PostgreSQL", "SignalR", "REST API", "TypeScript"],
-    impact: "60% faster approval cycles · Complete audit trail · Zero compliance gaps",
-    year: "2024",
-    accentColor: "#8B5CF6",
-    sourceLink: "https://github.com/",
+    "id": "02",
+    "name": "Vrindaya",
+    "tagline": "Independent project · E-commerce",
+    "description": "A fashion storefront with a marketing administration platform.",
+    "challenge": "Manage product content and customer campaigns alongside the storefront.",
+    "solution": "Angular storefront and admin tools backed by Firebase, with a .NET background worker for campaign delivery.",
+    "tech": [
+      "Angular",
+      ".NET",
+      "Firebase",
+      "WhatsApp API"
+    ],
+    "impact": "Public repository · Beta project",
+    "year": "2026",
+    "accentColor": "#8B5CF6",
+    "sourceLink": "https://github.com/GanjiSanketh/vrindaya"
   },
   {
-    id: "03",
-    name: "Flight Booking Request System",
-    tagline: "Cross-platform mobile · Corporate travel",
-    description:
-      "A Flutter-based mobile application for corporate flight booking requests with multi-level approval workflows, real-time status tracking, and push notifications.",
-    challenge:
-      "Provide a seamless mobile experience for travel requests with offline support, real-time sync, and integration with existing approval infrastructure.",
-    solution:
-      "Developed a Flutter app with .NET Core backend, implementing smart caching, push notifications via FCM, and a status tracking system integrated with NLeader.",
-    tech: ["Flutter", "Dart", ".NET Core", "PostgreSQL", "FCM", "REST API"],
-    impact: "Cross-platform iOS & Android · Real-time status tracking",
-    year: "2023",
-    accentColor: "#0EA5E9",
-    sourceLink: "https://github.com/",
+    "id": "03",
+    "name": "Business Website Demo Generator",
+    "tagline": "Independent project · Web automation",
+    "description": "An authorized admin tool for creating and managing personalized business website demos.",
+    "challenge": "Make it easier to prepare tailored website previews for businesses.",
+    "solution": "Template selection, customizable content and themes, real-time preview, publishing and optional custom domains.",
+    "tech": [
+      "Angular",
+      "TypeScript",
+      "Firebase",
+      "SSR"
+    ],
+    "impact": "Public repository · Demo-generation workflow",
+    "year": "2026",
+    "accentColor": "#0EA5E9",
+    "sourceLink": "https://github.com/GanjiSanketh/business-website-demo-generator"
   },
+  {
+    "id": "04",
+    "name": "Enterprise HR & Approval Systems",
+    "tagline": "Professional experience · Workflow development",
+    "description": "Contributed to enterprise applications supporting HR operations and approval workflows.",
+    "challenge": "Manage multi-level approvals and employee self-service processes.",
+    "solution": "Worked on full-stack interfaces, backend APIs and workflow features using Angular, .NET and PostgreSQL.",
+    "tech": [
+      "Angular",
+      ".NET Core",
+      "PostgreSQL",
+      "REST API"
+    ],
+    "impact": "Professional work · Source code not public",
+    "year": "2024",
+    "accentColor": "#6366F1"
+  }
 ];
 
 const CaseStudyCard = ({ study, index }: { study: CaseStudy; index: number }) => (
@@ -74,35 +98,40 @@ const CaseStudyCard = ({ study, index }: { study: CaseStudy; index: number }) =>
     variants={fadeIn("up", "spring", index * 0.12, 0.6)}
     whileHover={{ y: -4 }}
     transition={{ duration: 0.25 }}
-    className="rounded-2xl bg-surface border border-border overflow-hidden hover:border-gold/25 hover:shadow-card-hover transition-all duration-300"
+    className="project-card rounded-2xl bg-surface border border-border overflow-hidden hover:border-gold/25 hover:shadow-card-hover transition-all duration-300"
     style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}
   >
-    {/* Color accent bar */}
-    <div className="h-1" style={{ background: `linear-gradient(90deg, ${study.accentColor}, transparent)` }} />
+    <div className="project-cover" style={{ "--project-accent": study.accentColor } as React.CSSProperties}>
+      <span className="project-cover-type">{study.tagline.split(" · ")[1]}</span>
+      <h3 className="project-cover-name">{study.name}</h3>
+      <div className="project-cover-art" aria-hidden="true"><i /><i /><i /></div>
+    </div>
 
     <div className="p-7">
       {/* Header row */}
       <div className="flex items-start justify-between gap-4 mb-4">
         <div>
           <span className="font-mono-custom text-[10px] text-secondary/60 tracking-widest uppercase">
-            {study.id} · {study.year}
+            {study.year}
           </span>
-          <h3 className="text-[18px] font-bold text-white-100 mt-1 leading-tight">{study.name}</h3>
+          
           <p className="text-sm font-medium mt-0.5" style={{ color: study.accentColor }}>
             {study.tagline}
           </p>
         </div>
+        {study.sourceLink && (
         <a
           href={study.sourceLink}
           target="_blank"
           rel="noopener noreferrer"
           className="flex-shrink-0 w-9 h-9 rounded-xl border border-border flex items-center justify-center hover:border-gold/30 hover:bg-gold/5 transition-all duration-200"
-          aria-label="Source code"
+          aria-label={`View ${study.name} repository`}
         >
           <svg className="w-4 h-4 text-secondary" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
           </svg>
         </a>
+        )}
       </div>
 
       {/* Description */}
@@ -156,13 +185,13 @@ const Works = () => (
         Featured <span className="text-gradient-gold">Projects</span>
       </h2>
       <p className="text-secondary text-[15px] leading-relaxed mt-4 max-w-2xl">
-        Enterprise applications built at scale — real problems, real users, measurable outcomes.
+        Selected independent projects and professional experience. Open repositories provide technical evidence; enterprise details are kept general.
       </p>
     </motion.div>
 
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
       {/* First card spans full width on large screens */}
-      <div className="lg:col-span-2">
+      <div className="lg:col-span-1">
         <CaseStudyCard study={CASE_STUDIES[0]} index={0} />
       </div>
       {CASE_STUDIES.slice(1).map((study, i) => (
