@@ -11,6 +11,7 @@ import {
   Tech,
   Works,
 } from "./components";
+import Services from "./components/sections/Services";
 import Preloader from "./components/layout/Preloader";
 import { useLenis } from "./hooks/useLenis";
 import { config } from "./constants/config";
@@ -23,6 +24,7 @@ function Portfolio() {
       <Navbar />
       <Hero />
       <About />
+      <Services />
       <Experience />
       <Tech />
       <Works />

@@ -35,6 +35,7 @@ import {
 
 export const navLinks: TNavLink[] = [
   { id: "about",    title: "About"    },
+  { id: "services", title: "Services" },
   { id: "work",     title: "Experience" },
   { id: "projects", title: "Projects" },
   { id: "tech",     title: "Stack"    },

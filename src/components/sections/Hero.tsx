@@ -5,8 +5,8 @@ import { getLenis } from "../../hooks/useLenis";
 
 const STATS = [
   { value: "3+", label: "Years Experience" },
-  { value: "8+", label: "Projects Shipped" },
-  { value: "5K+", label: "Users Served" },
+  { value: "QA", label: "Testing & Quality" },
+  { value: "Web", label: "Apps & Automation" },
 ];
 
 interface BadgeConfig {
@@ -110,16 +110,15 @@ const Hero = () => {
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-7 border border-gold/25"
             >
               <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-xs font-medium text-gold tracking-wide">Available for opportunities</span>
+              <span className="text-xs font-medium text-gold tracking-wide">Open to projects and opportunities</span>
             </div>
 
             {/* Headline */}
             <div ref={headRef} className="mb-6 overflow-hidden">
               <h1 className="font-extrabold text-white-100 text-[clamp(2.4rem,5.5vw,4.75rem)] leading-[1.06] tracking-tight">
-                <span className="hero-line block" style={{ opacity: 0 }}>Building Software</span>
+                <span className="hero-line block" style={{ opacity: 0 }}>Build Better Software.</span>
                 <span className="hero-line block" style={{ opacity: 0 }}>
-                  That{" "}
-                  <span className="text-gradient-gold">Scales.</span>
+                  <span className="text-gradient-gold">Ship with Confidence.</span>
                 </span>
               </h1>
             </div>
@@ -130,11 +129,11 @@ const Hero = () => {
               style={{ opacity: 0 }}
               className="text-secondary text-[1rem] sm:text-[1.05rem] leading-relaxed mb-10 max-w-xl"
             >
-              Software Engineer specializing in Angular, .NET Core, and PostgreSQL — engineering enterprise applications that serve thousands of users and drive real business value.
+              I’m Sanketh, a full-stack software developer. I help teams build web and mobile apps, test APIs and performance, fix bugs, and automate business workflows.
             </p>
 
             {/* Stats */}
-            <div ref={statsRef} className="flex items-center gap-10 mb-10">
+            <div ref={statsRef} className="flex items-start flex-wrap gap-6 sm:gap-8 mb-10">
               {STATS.map((s, i) => (
                 <div key={i} className="stat" style={{ opacity: 0 }}>
                   <p className="text-[2rem] font-extrabold text-white-100 tabular-nums leading-none">{s.value}</p>
@@ -148,16 +147,16 @@ const Hero = () => {
               <button
                 className="cta-btn px-6 py-3 rounded-xl bg-gold text-white text-sm font-semibold hover:bg-gold-light transition-all duration-200 shadow-indigo"
                 style={{ opacity: 0 }}
-                onClick={() => scrollTo("work")}
+                onClick={() => scrollTo("contact")}
               >
-                View My Work
+                Discuss Your Project
               </button>
               <button
                 className="cta-btn px-6 py-3 rounded-xl border border-border text-white-100 text-sm font-semibold hover:border-gold/40 hover:bg-gold/5 transition-all duration-200"
                 style={{ opacity: 0 }}
-                onClick={() => scrollTo("contact")}
+                onClick={() => scrollTo("projects")}
               >
-                Get in Touch
+                View My Work
               </button>
             </div>
           </div>
@@ -201,7 +200,7 @@ const Hero = () => {
                   <p className="pl-10"><span className="text-[#F87171]">"PostgreSQL"</span><span className="text-[#94A3B8]">, </span><span className="text-[#F87171]">"Flutter"</span><span className="text-[#94A3B8]">,</span></p>
                   <p className="pl-5"><span className="text-[#94A3B8]">],</span></p>
                   <p className="pl-5"><span className="text-[#6EE7B7]">experience</span><span className="text-[#94A3B8]">: </span><span className="text-[#F87171]">"3+ years"</span><span className="text-[#94A3B8]">,</span></p>
-                  <p className="pl-5"><span className="text-[#6EE7B7]">status</span><span className="text-[#94A3B8]">: </span><span className="text-[#A3E635]">"open to work 🚀"</span><span className="text-[#94A3B8]">,</span></p>
+                  <p className="pl-5"><span className="text-[#6EE7B7]">status</span><span className="text-[#94A3B8]">: </span><span className="text-[#A3E635]">"open to projects"</span><span className="text-[#94A3B8]">,</span></p>
                   <p><span className="text-[#94A3B8]">{"}"}</span></p>
                 </div>
 

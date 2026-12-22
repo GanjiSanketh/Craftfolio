@@ -46,6 +46,16 @@ const CATEGORIES: Category[] = [
     ],
   },
   {
+    name: "Testing & Automation",
+    techs: [
+      { name: "Manual QA", color: "#6366F1" },
+      { name: "API Testing", color: "#25A162" },
+      { name: "Playwright", color: "#10B981" },
+      { name: "Performance Testing", color: "#0EA5E9" },
+      { name: "AI-assisted Development", color: "#8B5CF6" },
+    ],
+  },
+  {
     name: "Tools & Mobile",
     techs: [
       { name: "Flutter", color: "#0553B1" },
@@ -63,6 +73,7 @@ const CATEGORY_ICONS: Record<string, string> = {
   Backend: "⚙",
   Database: "◻",
   "Tools & Mobile": "◈",
+  "Testing & Automation": "✓",
 };
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -70,6 +81,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   Backend: "#8B5CF6",
   Database: "#0EA5E9",
   "Tools & Mobile": "#10B981",
+  "Testing & Automation": "#6366F1",
 };
 
 const TechPill = ({ name, color }: TechItem) => (
@@ -131,7 +143,7 @@ const Tech = () => (
         Tech <span className="text-gradient-gold">Stack</span>
       </h2>
       <p className="text-secondary text-[15px] leading-relaxed mt-4 max-w-2xl">
-        Technologies I use daily to build enterprise-grade applications — from frontend to infrastructure.
+        Technologies and practices I use across software development, testing and automation.
       </p>
     </motion.div>
 

@@ -69,7 +69,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop nav links */}
-          <ul className="hidden sm:flex items-center gap-1">
+          <ul className="hidden lg:flex items-center gap-1">
             {navLinks.map((nav) => (
               <li key={nav.id}>
                 <button
@@ -88,17 +88,18 @@ const Navbar = () => {
 
           {/* CTA button */}
           <button
-            className="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gold text-white text-sm font-semibold hover:bg-gold-light transition-colors duration-200 shadow-indigo"
+            className="hidden lg:flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gold text-white text-sm font-semibold hover:bg-gold-light transition-colors duration-200 shadow-indigo"
             onClick={() => scrollTo("contact")}
           >
-            Hire Me
+            Discuss Project
           </button>
 
           {/* Mobile hamburger */}
           <button
-            className="sm:hidden flex flex-col gap-1.5 p-1"
+            className="lg:hidden flex flex-col gap-1.5 p-1"
             onClick={() => setToggle(!toggle)}
             aria-label="Menu"
+            aria-expanded={toggle}
           >
             <span className={`block w-6 h-0.5 bg-white-100 transition-all duration-300 ${toggle ? "rotate-45 translate-y-2" : ""}`} />
             <span className={`block w-4 h-0.5 bg-secondary transition-all duration-300 ${toggle ? "opacity-0" : ""}`} />
@@ -146,7 +147,7 @@ const Navbar = () => {
               onClick={() => scrollTo("contact")}
               className="mt-4 px-8 py-3 rounded-xl bg-gold text-white text-lg font-semibold"
             >
-              Hire Me
+              Discuss Project
             </motion.button>
           </motion.div>
         )}

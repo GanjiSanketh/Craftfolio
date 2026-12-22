@@ -1,4 +1,4 @@
-import { useRef, useState, FormEvent } from "react";
+import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
 
 import { SectionWrapper } from "../../hoc";
@@ -6,8 +6,6 @@ import { fadeIn, slideIn } from "../../utils/motion";
 import { config } from "../../constants/config";
 import { styles } from "../../constants/styles";
 import resume from "../../assets/company/SANKETH G.pdf";
-
-type FormState = "idle" | "sending" | "sent" | "error";
 
 const SOCIAL_LINKS = [
   {
@@ -34,8 +32,8 @@ const SOCIAL_LINKS = [
   },
   {
     label: "GitHub",
-    value: "github.com/sankethg",
-    href: "https://github.com/",
+    value: "github.com/GanjiSanketh",
+    href: "https://github.com/GanjiSanketh",
     icon: (
       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
@@ -46,15 +44,19 @@ const SOCIAL_LINKS = [
 ];
 
 const Contact = () => {
-  const formRef = useRef<HTMLFormElement>(null);
-  const [formState, setFormState] = useState<FormState>("idle");
+  const [draftPrepared, setDraftPrepared] = useState(false);
   const [focused, setFocused] = useState<string | null>(null);
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setFormState("sending");
-    await new Promise((r) => setTimeout(r, 1400));
-    setFormState("sent");
+    const fields = new FormData(e.currentTarget);
+    const name = String(fields.get("name") || "").trim();
+    const email = String(fields.get("email") || "").trim();
+    const message = String(fields.get("message") || "").trim();
+    const subject = encodeURIComponent("Portfolio project enquiry");
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:${config.html.email}?subject=${subject}&body=${body}`;
+    setDraftPrepared(true);
   };
 
   const inputBase =
@@ -76,7 +78,7 @@ const Contact = () => {
           Let's work <span className="text-gradient-gold">together</span>.
         </h2>
         <p className="text-secondary text-[15px] leading-relaxed mt-4 max-w-xl">
-          I'm always open to discussing new opportunities, interesting projects, or just to say hi.
+          Tell me what you’re building, what isn’t working, or what you need tested. Include the scope and timeline if you know them.
         </p>
       </motion.div>
 
@@ -140,26 +142,18 @@ const Contact = () => {
           variants={slideIn("right", "tween", 0.1, 0.8)}
           className="xl:col-span-3"
         >
-          {formState === "sent" ? (
-            <div className="h-full flex flex-col items-center justify-center text-center py-16 border border-gold/20 rounded-2xl bg-surface">
-              <div className="w-14 h-14 rounded-full border-2 border-gold bg-gold/10 flex items-center justify-center mb-5">
-                <svg className="w-6 h-6 text-gold" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-white-100 mb-2">Message sent!</h3>
-              <p className="text-secondary text-sm">I'll get back to you very soon.</p>
-            </div>
-          ) : (
-            <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <p className="text-secondary text-sm leading-relaxed">This form prepares an email in your mail app. Review it and send it there, or email me directly using the address shown.</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-[11px] font-mono-custom text-secondary/60 tracking-widest uppercase mb-2">
+                  <label htmlFor="contact-name" className="block text-[11px] font-mono-custom text-secondary/60 tracking-widest uppercase mb-2">
                     Name
                   </label>
                   <input
                     type="text"
+                    id="contact-name"
                     name="name"
+                    maxLength={100}
                     required
                     placeholder={config.contact.form.name.placeholder}
                     onFocus={() => setFocused("name")}
@@ -168,12 +162,14 @@ const Contact = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-mono-custom text-secondary/60 tracking-widest uppercase mb-2">
+                  <label htmlFor="contact-email" className="block text-[11px] font-mono-custom text-secondary/60 tracking-widest uppercase mb-2">
                     Email
                   </label>
                   <input
                     type="email"
+                    id="contact-email"
                     name="email"
+                    maxLength={254}
                     required
                     placeholder={config.contact.form.email.placeholder}
                     onFocus={() => setFocused("email")}
@@ -184,11 +180,13 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono-custom text-secondary/60 tracking-widest uppercase mb-2">
+                <label htmlFor="contact-message" className="block text-[11px] font-mono-custom text-secondary/60 tracking-widest uppercase mb-2">
                   Message
                 </label>
                 <textarea
+                  id="contact-message"
                   name="message"
+                  maxLength={1200}
                   rows={5}
                   required
                   placeholder={config.contact.form.message.placeholder}
@@ -200,30 +198,21 @@ const Contact = () => {
 
               <button
                 type="submit"
-                disabled={formState === "sending"}
                 className="w-full py-3.5 rounded-xl bg-gold text-white text-sm font-semibold hover:bg-gold-light transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed shadow-indigo"
               >
-                {formState === "sending" ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                    </svg>
-                    Sending...
-                  </span>
-                ) : (
-                  "Send Message"
-                )}
+                Open Email Draft
               </button>
+              {draftPrepared && (
+                <p role="status" className="text-sm text-secondary">Email draft requested. It has not been sent. If your mail app did not open, email {config.html.email} directly.</p>
+              )}
             </form>
-          )}
         </motion.div>
       </div>
 
       {/* Footer */}
       <div className="mt-20 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
         <p className="text-[12px] text-secondary/50 font-mono-custom tracking-widest">
-          © 2025 Sanketh Ganji. All rights reserved.
+          © {new Date().getFullYear()} Sanketh Ganji. All rights reserved.
         </p>
         <p className="text-[12px] text-secondary/50 font-mono-custom tracking-widest">
           Built with React + Framer Motion + GSAP
