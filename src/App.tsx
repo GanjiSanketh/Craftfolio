@@ -19,7 +19,7 @@ function Portfolio({ chapter, onExplore }: { chapter: string; onExplore: () => v
     <div className="cinema-site relative bg-primary overflow-x-hidden">
       <Navbar onExplore={onExplore} />
       <main id="main-content">
-        <Hero /><Chapters /><Services /><Works /><About /><Experience /><Tech />
+        <Hero /><Chapters /><About /><Works /><Tech /><Experience /><Services />
         <div className="cinema-finale">
           <h2>LET'S BUILD<br /><span>WHAT'S NEXT.</span></h2>
           <p>Have an idea, a product that needs fixing, or a release to validate?</p>
@@ -32,14 +32,14 @@ function Portfolio({ chapter, onExplore }: { chapter: string; onExplore: () => v
 }
 
 const readEntry = () => {
-  try { return sessionStorage.getItem("craftfolio-cinematic-entry") === "yes"; } catch { return false; }
+  try { return sessionStorage.getItem("craftfolio-warm-cinema-entry") === "yes"; } catch { return false; }
 };
 const App = () => {
   const [entered, setEntered] = useState(readEntry);
   const [chapter, setChapter] = useState("hero");
   useEffect(() => { document.title = config.html.title; }, []);
   const chooseChapter = useCallback((id: string) => {
-    try { sessionStorage.setItem("craftfolio-cinematic-entry", "yes"); } catch { /* optional preference */ }
+    try { sessionStorage.setItem("craftfolio-warm-cinema-entry", "yes"); } catch { /* optional preference */ }
     setChapter(id);
     setEntered(true);
   }, []);

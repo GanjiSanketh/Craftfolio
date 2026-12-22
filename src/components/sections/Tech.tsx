@@ -137,28 +137,28 @@ const CategorySection = ({
 };
 
 const Tech = () => {
-  const [active, setActive] = useState("All");
+  const [active, setActive] = useState("Testing & Automation");
   const categories = active === "All" ? CATEGORIES : CATEGORIES.filter(cat => cat.name === active);
   return (
   <div>
     <motion.div variants={fadeIn("", "", 0, 0.5)} className="mb-12">
       <p className={styles.sectionSubText}>What I work with</p>
       <h2 className={`${styles.sectionHeadText} mt-2`}>
-        Tech <span className="text-gradient-gold">Stack</span>
+        Technical <span className="text-gradient-gold">toolkit</span>
       </h2>
       <p className="text-secondary text-[15px] leading-relaxed mt-4 max-w-2xl">
         Technologies and practices I use across software development, testing and automation.
       </p>
     </motion.div>
 
-    <div className="skill-filter" aria-label="Filter technical skills">
+    <div className="skill-explorer"><div className="skill-filter" aria-label="Filter technical skills">
       {["All", ...CATEGORIES.map(cat => cat.name)].map(name => <button key={name} type="button" aria-pressed={active === name} onClick={() => setActive(name)}>{name}</button>)}
     </div>
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <div className="skill-results">
       {categories.map((cat, i) => (
         <CategorySection key={cat.name} category={cat} index={i} />
       ))}
-    </div>
+    </div></div>
   </div>
   );
 };

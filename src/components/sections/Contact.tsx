@@ -1,3 +1,6 @@
+// From Uiverse.io by aadium - https://uiverse.io/aadium/tall-bear-23
+// MIT License, Copyright (c) aadium (Aadi Umrani)
+import "./UiverseContact.css";
 import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
 
@@ -45,7 +48,6 @@ const SOCIAL_LINKS = [
 
 const Contact = () => {
   const [draftPrepared, setDraftPrepared] = useState(false);
-  const [focused, setFocused] = useState<string | null>(null);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -58,16 +60,6 @@ const Contact = () => {
     window.location.href = `mailto:${config.html.email}?subject=${subject}&body=${body}`;
     setDraftPrepared(true);
   };
-
-  const inputBase =
-    "w-full px-4 py-3 rounded-xl text-sm text-white-100 bg-surface border outline-none transition-all duration-200 placeholder:text-secondary/50";
-
-  const inputClass = (name: string) =>
-    `${inputBase} ${
-      focused === name
-        ? "border-gold/50 ring-2 ring-gold/15"
-        : "border-border hover:border-border-strong"
-    }`;
 
   return (
     <div>
@@ -142,70 +134,16 @@ const Contact = () => {
           variants={slideIn("right", "tween", 0.1, 0.8)}
           className="xl:col-span-3"
         >
-            <form onSubmit={handleSubmit} className="contact-form space-y-5">
-              <p className="text-secondary text-sm leading-relaxed">This form prepares an email in your mail app. Review it and send it there, or email me directly using the address shown.</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="contact-name" className="block text-[11px] font-mono-custom text-secondary/60 tracking-widest uppercase mb-2">
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="contact-name"
-                    name="name"
-                    maxLength={100}
-                    required
-                    placeholder={config.contact.form.name.placeholder}
-                    onFocus={() => setFocused("name")}
-                    onBlur={() => setFocused(null)}
-                    className={inputClass("name")}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="contact-email" className="block text-[11px] font-mono-custom text-secondary/60 tracking-widest uppercase mb-2">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="contact-email"
-                    name="email"
-                    maxLength={254}
-                    required
-                    placeholder={config.contact.form.email.placeholder}
-                    onFocus={() => setFocused("email")}
-                    onBlur={() => setFocused(null)}
-                    className={inputClass("email")}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="contact-message" className="block text-[11px] font-mono-custom text-secondary/60 tracking-widest uppercase mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  maxLength={1200}
-                  rows={5}
-                  required
-                  placeholder={config.contact.form.message.placeholder}
-                  onFocus={() => setFocused("message")}
-                  onBlur={() => setFocused(null)}
-                  className={`${inputClass("message")} resize-none`}
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3.5 rounded-xl bg-gold text-white text-sm font-semibold hover:bg-gold-light transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed shadow-indigo"
-              >
-                Open Email Draft
-              </button>
-              {draftPrepared && (
-                <p role="status" className="text-sm text-secondary">Email draft requested. It has not been sent. If your mail app did not open, email {config.html.email} directly.</p>
-              )}
-            </form>
+            <div className="uiverse-contact-wrap">
+              <form onSubmit={handleSubmit} className="uiverse-contact-form" aria-label="Project enquiry" aria-describedby="email-draft-help">
+                <input className="uiverse-contact-input" type="text" name="name" id="contact-name" aria-label="Name" placeholder="Name" autoComplete="name" maxLength={100} required />
+                <input className="uiverse-contact-input" type="email" name="email" id="contact-email" aria-label="Email" placeholder="E-Mail I.D." autoComplete="email" maxLength={254} required />
+                <textarea className="uiverse-contact-textarea" name="message" id="contact-message" aria-label="Message" placeholder="Enter message" maxLength={1200} required />
+                <button className="uiverse-contact-button" type="submit">Submit</button>
+              </form>
+              <p id="email-draft-help" className="text-secondary text-sm text-center leading-relaxed max-w-sm">Submit opens an email draft in your mail app. Review it and send it there.</p>
+              {draftPrepared && <p role="status" className="text-sm text-secondary text-center">Email draft requested, not sent. If your mail app did not open, email {config.html.email} directly.</p>}
+            </div>
         </motion.div>
       </div>
 

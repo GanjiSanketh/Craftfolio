@@ -1,0 +1,33 @@
+/* From Uiverse.io by aadium - https://uiverse.io/aadium/tall-bear-23
+   MIT License, Copyright (c) aadium (Aadi Umrani) */
+.uiverse-contact-wrap { display:flex; flex-direction:column; align-items:center; gap:20px; padding:12px 5px; }
+.uiverse-contact-form {
+  position:relative; isolation:isolate;
+  display:flex; align-items:center; flex-direction:column; gap:10px;
+  background:linear-gradient(45deg,#330808,#3a2c09);
+  border-radius:2.5em; padding:30px; width:min(100%,300px); min-height:350px;
+}
+.uiverse-contact-form::before {
+  content:''; position:absolute; inset:-4px; z-index:-2;
+  background:linear-gradient(45deg,#ff0000,#ffb700); border-radius:2.7em;
+}
+.uiverse-contact-form::after {
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(45deg,#330808,#3a2c09); border-radius:2.5em;
+}
+.uiverse-contact-form .uiverse-contact-button {
+  margin-top:10px; font-family:Arial,Helvetica,sans-serif; font-size:17px;
+  background:#ff5900; color:black; padding:.7em 0; width:100%;
+  display:flex; justify-content:center; align-items:center;
+  border:2px solid transparent; border-radius:5em; overflow:hidden; transition:all .2s; cursor:pointer;
+}
+.uiverse-contact-form .uiverse-contact-button:hover {border-color:#ff5900;background:transparent;color:#ff5900;}
+.uiverse-contact-form .uiverse-contact-button:active {border-color:transparent;background:#ff5900;color:black;}
+.uiverse-contact-input,.uiverse-contact-textarea {
+  width:calc(100% - 10px); padding:8px; margin-bottom:20px; border:1px solid transparent;
+  border-bottom:1px solid #ff5900; outline:none; background-color:transparent; color:#ff5900;
+  font-family:Arial,Helvetica,sans-serif; transition:color .2s,border-color .2s;
+}
+.uiverse-contact-input:focus,.uiverse-contact-textarea:focus {border-color:transparent;border-bottom-color:#ff5900;background:transparent;color:white;outline:1px solid #ffb700;outline-offset:4px;}
+.uiverse-contact-input::placeholder,.uiverse-contact-textarea::placeholder{color:#9b725b;}
+.uiverse-contact-textarea{height:100px;resize:vertical;min-height:100px;}
