@@ -1,33 +1,9 @@
-# Craftfolio — Sanketh Ganji
+# Sanketh - The Series
 
-Personal portfolio for software development, QA, automation and professional opportunities.
+Personal portfolio adaptation of Sushmita Dasari's Portfolio_series (https://github.com/Sushmitadasari/Portfolio_series), with reuse permission confirmed by Sanketh. Original animation and component structure retained. All personal data and assets belong to or are approved by Sanketh; no original creator portrait, resume, certifications, or project data is included.
 
-**Live site:** https://sanketh-g-portfolio.vercel.app/
+React, TypeScript, Vite, Tailwind 4, Framer Motion and Lenis. Run npm ci, npm run dev, npm run build.
 
-## Overview
+Contact form design from Uiverse.io by aadium (https://uiverse.io/aadium/tall-bear-23), MIT License, Copyright (c) aadium (Aadi Umrani).
 
-- Full-stack web and mobile development
-- Manual, API, automated and performance testing
-- Application troubleshooting and business workflow automation
-- Selected independent projects and professional experience
-
-Built with React, TypeScript, Vite, Tailwind CSS, Framer Motion and GSAP.
-
-## Local development
-
-```bash
-npm install
-npm run dev
-```
-
-```bash
-npm run ts:check
-npm run build
-npm run preview
-```
-
-The contact form prepares an email using the user's mail application. It does not send or store messages on a server. For a server-delivered enquiry form, configure and test a real mail service before enabling it.
-
-## Acknowledgements and license
-
-Originally based on [ladunjexa/reactjs18-3d-portfolio](https://github.com/ladunjexa/reactjs18-3d-portfolio). See the existing [MIT license](LICENSE) for terms.
+The pre-existing Craftfolio license and archived Next.js project are retained for their original files; the Series template is reproduced with the confirmed permission above.
