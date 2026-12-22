@@ -12,7 +12,7 @@ export const profile = {
  location:'Hyderabad, Telangana',email:'gsanketh7121@gmail.com',
  links:{linkedin:'https://www.linkedin.com/in/sanketh-g-818b35270/',github:'https://github.com/GanjiSanketh',appvexa:'https://appvexa.in/'},
  resumePdf:'/assets/Sanketh_G_Resume.pdf',
- portrait:{src:'/assets/portrait-720.webp',srcSet:'/assets/portrait-420.webp 420w, /assets/portrait-720.webp 720w, /assets/portrait-941.webp 941w',alt:'Portrait of Sanketh Ganji'},
+ portrait:{src:'/assets/avatar-720.webp',srcSet:'/assets/avatar-420.webp 420w, /assets/avatar-720.webp 720w, /assets/avatar-941.webp 941w',alt:'Stylized cartoon avatar of Sanketh Ganji'},
  interests:['Business automation','AI-assisted development','API & performance testing']
 };
 export const education=[{school:'Malla Reddy Institute of Engineering and Technology',place:'Hyderabad',degree:'B.Tech — Computer Science and Engineering',period:'2022',score:'B.Tech CSE'}];
