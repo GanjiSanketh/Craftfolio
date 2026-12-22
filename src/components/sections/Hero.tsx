@@ -41,7 +41,7 @@ const Hero = () => (
               <div><p>{item.tag}</p><h2>{item.title}</h2><span>{item.detail}</span></div>
             </motion.div>)}
           </div>
-          <a className="visual-link" href="https://www.appvexa.in/" target="_blank" rel="noopener noreferrer">Business enquiries via Appvexa Solutions <span aria-hidden="true">↗</span></a>
+          <a className="visual-link" href="https://appvexa.in/" target="_blank" rel="noopener noreferrer">Business enquiries via Appvexa Solutions <span aria-hidden="true">↗</span></a>
         </div>
       </motion.div>
     </div>

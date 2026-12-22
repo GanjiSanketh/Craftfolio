@@ -41,7 +41,7 @@ const Services = () => (
     </div>
     <div className="service-cta mt-7 flex flex-wrap items-center gap-4">
       <button type="button" onClick={scrollToContact} className="px-6 py-3 rounded-xl bg-gold text-white text-sm font-semibold hover:bg-gold-light transition-colors">Request a quote</button>
-      <a href="https://www.appvexa.in/" target="_blank" rel="noopener noreferrer" className="text-gold text-sm font-semibold hover:underline">Business enquiries — Appvexa Solutions</a>
+      <a href="https://appvexa.in/" target="_blank" rel="noopener noreferrer" className="text-gold text-sm font-semibold hover:underline">Business enquiries — Appvexa Solutions</a>
     </div>
   </div>
 );
