@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 
 import { SectionWrapper } from "../../hoc";
@@ -135,7 +136,10 @@ const CategorySection = ({
   );
 };
 
-const Tech = () => (
+const Tech = () => {
+  const [active, setActive] = useState("All");
+  const categories = active === "All" ? CATEGORIES : CATEGORIES.filter(cat => cat.name === active);
+  return (
   <div>
     <motion.div variants={fadeIn("", "", 0, 0.5)} className="mb-12">
       <p className={styles.sectionSubText}>What I work with</p>
@@ -147,12 +151,16 @@ const Tech = () => (
       </p>
     </motion.div>
 
+    <div className="skill-filter" aria-label="Filter technical skills">
+      {["All", ...CATEGORIES.map(cat => cat.name)].map(name => <button key={name} type="button" aria-pressed={active === name} onClick={() => setActive(name)}>{name}</button>)}
+    </div>
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-      {CATEGORIES.map((cat, i) => (
+      {categories.map((cat, i) => (
         <CategorySection key={cat.name} category={cat} index={i} />
       ))}
     </div>
   </div>
-);
+  );
+};
 
 export default SectionWrapper(Tech, "tech");
