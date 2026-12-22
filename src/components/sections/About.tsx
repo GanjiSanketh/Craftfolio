@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { SectionWrapper } from "../../hoc";
 import { fadeIn } from "../../utils/motion";
+import portrait from "../../assets/sanketh-portrait.webp";
 import { styles } from "../../constants/styles";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -14,25 +15,25 @@ const FEATURES = [
     icon: "⬡",
     title: "Full Stack Development",
     description: "End-to-end development from Angular frontends to .NET Core backends and PostgreSQL databases.",
-    accent: "#6366F1",
+    accent: "#FF5900",
   },
   {
     icon: "◈",
     title: "Software Testing & QA",
     description: "Manual and automated regression testing, API validation, performance testing, and actionable defect reports.",
-    accent: "#8B5CF6",
+    accent: "#FFB700",
   },
   {
     icon: "◻",
     title: "Business Automation",
     description: "Workflow automation, approval systems, integrations and reporting that reduce repetitive manual work.",
-    accent: "#A855F7",
+    accent: "#F98435",
   },
   {
     icon: "◯",
     title: "Mobile Development",
     description: "Cross-platform Flutter apps with native performance and seamless user experiences.",
-    accent: "#6366F1",
+    accent: "#FF5900",
   },
 ];
 
@@ -66,7 +67,7 @@ const About = () => {
       <motion.div variants={fadeIn("", "", 0, 0.5)} className="mb-12">
         <p className={styles.sectionSubText}>Introduction</p>
         <h2 className={`${styles.sectionHeadText} mt-2`}>
-          About <span className="text-gradient-gold">Me</span>
+          The work <span className="text-gradient-gold">behind the name</span>
         </h2>
       </motion.div>
 
@@ -102,7 +103,7 @@ const About = () => {
         </div>
 
         {/* Right — feature cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="story-profile"><div className="story-portrait"><img src={portrait} alt="Sanketh Ganji" /><div /></div><div className="story-profile-copy"><h3>Sanketh Ganji</h3><p>Software Developer / Hyderabad</p></div><div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4">
           {FEATURES.map((feature, i) => (
             <motion.div
               key={i}
@@ -127,7 +128,7 @@ const About = () => {
               </p>
             </motion.div>
           ))}
-        </div>
+        </div></div>
       </div>
     </div>
   );

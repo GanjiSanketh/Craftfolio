@@ -40,8 +40,8 @@ const Navbar = ({ onExplore }: { onExplore: () => void }) => {
     const el = document.getElementById(id);
     if (!el) return;
     const lenis = getLenis();
-    if (lenis) lenis.scrollTo(el, { duration: 1.4 });
-    else el.scrollIntoView({ behavior: "smooth" });
+    if (lenis) lenis.scrollTo(el, { duration: 1.4, offset: id === "hero" ? 0 : -76 });
+    else el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     setToggle(false);
   };
 
@@ -64,7 +64,7 @@ const Navbar = ({ onExplore }: { onExplore: () => void }) => {
                 <span className="font-mono-custom text-gold text-xs font-bold">SG</span>
               </div>
               <span className="block text-sm font-semibold text-white-100 tracking-tight group-hover:text-gold transition-colors duration-200">
-                Sanketh Ganji
+                SG / STUDIO
               </span>
             </div>
           </button>
@@ -92,7 +92,7 @@ const Navbar = ({ onExplore }: { onExplore: () => void }) => {
             className="hidden xl:flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gold text-white text-sm font-semibold hover:bg-gold-light transition-colors duration-200 shadow-indigo"
             onClick={() => scrollTo("contact")}
           >
-            Discuss Project
+            Get in touch
           </button>
 
           {/* Mobile hamburger */}
@@ -148,7 +148,7 @@ const Navbar = ({ onExplore }: { onExplore: () => void }) => {
               onClick={() => scrollTo("contact")}
               className="mt-4 px-8 py-3 rounded-xl bg-gold text-white text-lg font-semibold"
             >
-              Discuss Project
+              Get in touch
             </motion.button>
           </motion.div>
         )}
