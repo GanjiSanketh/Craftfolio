@@ -1,23 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
 
 import { navLinks } from "../../constants";
 import { getLenis } from "../../hooks/useLenis";
 
-const Navbar = () => {
+const Navbar = ({ onExplore }: { onExplore: () => void }) => {
   const [active, setActive] = useState<string>("");
   const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    gsap.fromTo(
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const animation = gsap.fromTo(
       navRef.current,
       { y: -70, opacity: 0 },
       { y: 0, opacity: 1, duration: 1.0, ease: "power4.out", delay: 0.2 }
     );
+    return () => { animation.kill(); };
   }, []);
 
   useEffect(() => {
@@ -48,7 +49,7 @@ const Navbar = () => {
     <>
       <motion.nav
         ref={navRef}
-        style={{ opacity: 0 }}
+        style={{ opacity: 1 }}
         className={`portfolio-nav fixed top-0 z-50 w-full px-4 sm:px-8 transition-all duration-300 ${
           scrolled
             ? "nav-scrolled"
@@ -57,7 +58,7 @@ const Navbar = () => {
       >
         <div className="nav-inner mx-auto flex w-full max-w-7xl items-center justify-between">
           {/* Logo */}
-          <Link to="/" onClick={() => window.scrollTo(0, 0)}>
+          <button type="button" onClick={onExplore} aria-label="Open portfolio chapters">
             <div className="flex items-center gap-2.5 group">
               <div className="w-8 h-8 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center group-hover:bg-gold/15 transition-colors duration-200">
                 <span className="font-mono-custom text-gold text-xs font-bold">SG</span>
@@ -66,7 +67,7 @@ const Navbar = () => {
                 Sanketh Ganji
               </span>
             </div>
-          </Link>
+          </button>
 
           {/* Desktop nav links */}
           <ul className="hidden xl:flex items-center gap-1">
@@ -116,7 +117,7 @@ const Navbar = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center gap-5 overflow-y-auto pt-24 pb-8"
+            className="fixed inset-0 z-40 bg-primary flex flex-col items-center justify-center gap-5 overflow-y-auto pt-24 pb-8"
           >
             <button
               className="absolute top-6 right-6 p-2"

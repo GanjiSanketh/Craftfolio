@@ -6,27 +6,27 @@ module.exports = {
     extend: {
       colors: {
         // Light theme semantic palette
-        primary:            "#F6F7F4",      // page background
-        secondary:          "#475569",      // muted text
-        tertiary:           "#FFFFFF",      // card surface
-        surface:            "#FFFFFF",
-        "surface-elevated": "#F4F7F5",
-        "surface-subtle":   "#EEF3F0",
+        primary:            "#100F16",      // page background
+        secondary:          "#BDB8C8",      // muted text
+        tertiary:           "#191821",      // card surface
+        surface:            "#191821",
+        "surface-elevated": "#24222D",
+        "surface-subtle":   "#262430",
 
         // Indigo accent system (remapped from gold)
-        gold:               "#23796F",      // primary accent → indigo
-        "gold-light":       "#1B655D",      // lighter accent
-        "gold-dim":         "rgba(35,121,111,0.08)",
+        gold:               "#F5AA72",      // primary accent → indigo
+        "gold-light":       "#D48B54",      // lighter accent
+        "gold-dim":         "rgba(245,170,114,0.08)",
 
         // Violet
         "purple-accent":    "#8B5CF6",
 
         // Text
-        "white-100":        "#12252D",      // main text (now dark)
-        "black-100":        "#EEF3F0",
-        "black-200":        "#DCE6E1",
-        border:             "#DCE6E1",
-        "border-strong":    "#CBD5E1",
+        "white-100":        "#F8F3ED",      // main text (now dark)
+        "black-100":        "#262430",
+        "black-200":        "#353442",
+        border:             "#353442",
+        "border-strong":    "#4E4B5A",
       },
       fontFamily: {
         sans:          ["'Inter'", "'Plus Jakarta Sans'", "sans-serif"],
@@ -36,10 +36,10 @@ module.exports = {
       },
       boxShadow: {
         card:          "0 1px 3px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.04)",
-        "card-hover":  "0 4px 16px rgba(0,0,0,0.08), 0 0 0 1px rgba(35,121,111,0.15)",
-        gold:          "0 0 30px rgba(35,121,111,0.2)",
-        "gold-sm":     "0 0 12px rgba(35,121,111,0.12)",
-        indigo:        "0 4px 14px rgba(35,121,111,0.25)",
+        "card-hover":  "0 4px 16px rgba(0,0,0,0.08), 0 0 0 1px rgba(245,170,114,0.15)",
+        gold:          "0 0 30px rgba(245,170,114,0.2)",
+        "gold-sm":     "0 0 12px rgba(245,170,114,0.12)",
+        indigo:        "0 4px 14px rgba(245,170,114,0.25)",
       },
       screens: {
         xs: "450px",
