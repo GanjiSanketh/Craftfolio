@@ -49,32 +49,32 @@ const Navbar = () => {
       <motion.nav
         ref={navRef}
         style={{ opacity: 0 }}
-        className={`fixed top-0 z-50 w-full px-6 sm:px-16 transition-all duration-300 ${
+        className={`portfolio-nav fixed top-0 z-50 w-full px-4 sm:px-8 transition-all duration-300 ${
           scrolled
-            ? "py-3 bg-white/90 backdrop-blur-md border-b border-border shadow-sm"
-            : "py-5 bg-transparent"
+            ? "nav-scrolled"
+            : "nav-top"
         }`}
       >
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
+        <div className="nav-inner mx-auto flex w-full max-w-7xl items-center justify-between">
           {/* Logo */}
           <Link to="/" onClick={() => window.scrollTo(0, 0)}>
             <div className="flex items-center gap-2.5 group">
               <div className="w-8 h-8 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center group-hover:bg-gold/15 transition-colors duration-200">
                 <span className="font-mono-custom text-gold text-xs font-bold">SG</span>
               </div>
-              <span className="hidden md:block text-sm font-semibold text-white-100 tracking-tight group-hover:text-gold transition-colors duration-200">
+              <span className="block text-sm font-semibold text-white-100 tracking-tight group-hover:text-gold transition-colors duration-200">
                 Sanketh Ganji
               </span>
             </div>
           </Link>
 
           {/* Desktop nav links */}
-          <ul className="hidden lg:flex items-center gap-1">
+          <ul className="hidden xl:flex items-center gap-1">
             {navLinks.map((nav) => (
               <li key={nav.id}>
                 <button
                   onClick={() => scrollTo(nav.id)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
+                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
                     active === nav.id
                       ? "text-gold bg-gold/8"
                       : "text-secondary hover:text-white-100 hover:bg-surface-subtle"
@@ -88,7 +88,7 @@ const Navbar = () => {
 
           {/* CTA button */}
           <button
-            className="hidden lg:flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gold text-white text-sm font-semibold hover:bg-gold-light transition-colors duration-200 shadow-indigo"
+            className="hidden xl:flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gold text-white text-sm font-semibold hover:bg-gold-light transition-colors duration-200 shadow-indigo"
             onClick={() => scrollTo("contact")}
           >
             Discuss Project
@@ -96,7 +96,7 @@ const Navbar = () => {
 
           {/* Mobile hamburger */}
           <button
-            className="lg:hidden flex flex-col gap-1.5 p-1"
+            className="xl:hidden flex flex-col gap-1.5 p-1"
             onClick={() => setToggle(!toggle)}
             aria-label="Menu"
             aria-expanded={toggle}
@@ -116,7 +116,7 @@ const Navbar = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center gap-8"
+            className="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center gap-5 overflow-y-auto pt-24 pb-8"
           >
             <button
               className="absolute top-6 right-6 p-2"

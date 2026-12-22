@@ -98,11 +98,14 @@ const CaseStudyCard = ({ study, index }: { study: CaseStudy; index: number }) =>
     variants={fadeIn("up", "spring", index * 0.12, 0.6)}
     whileHover={{ y: -4 }}
     transition={{ duration: 0.25 }}
-    className="rounded-2xl bg-surface border border-border overflow-hidden hover:border-gold/25 hover:shadow-card-hover transition-all duration-300"
+    className="project-card rounded-2xl bg-surface border border-border overflow-hidden hover:border-gold/25 hover:shadow-card-hover transition-all duration-300"
     style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}
   >
-    {/* Color accent bar */}
-    <div className="h-1" style={{ background: `linear-gradient(90deg, ${study.accentColor}, transparent)` }} />
+    <div className="project-cover" style={{ "--project-accent": study.accentColor } as React.CSSProperties}>
+      <span className="project-cover-type">{study.tagline.split(" · ")[1]}</span>
+      <h3 className="project-cover-name">{study.name}</h3>
+      <div className="project-cover-art" aria-hidden="true"><i /><i /><i /></div>
+    </div>
 
     <div className="p-7">
       {/* Header row */}
@@ -111,7 +114,7 @@ const CaseStudyCard = ({ study, index }: { study: CaseStudy; index: number }) =>
           <span className="font-mono-custom text-[10px] text-secondary/60 tracking-widest uppercase">
             {study.year}
           </span>
-          <h3 className="text-[18px] font-bold text-white-100 mt-1 leading-tight">{study.name}</h3>
+          
           <p className="text-sm font-medium mt-0.5" style={{ color: study.accentColor }}>
             {study.tagline}
           </p>
@@ -188,7 +191,7 @@ const Works = () => (
 
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
       {/* First card spans full width on large screens */}
-      <div className="lg:col-span-2">
+      <div className="lg:col-span-1">
         <CaseStudyCard study={CASE_STUDIES[0]} index={0} />
       </div>
       {CASE_STUDIES.slice(1).map((study, i) => (

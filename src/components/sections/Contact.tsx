@@ -142,7 +142,7 @@ const Contact = () => {
           variants={slideIn("right", "tween", 0.1, 0.8)}
           className="xl:col-span-3"
         >
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="contact-form space-y-5">
               <p className="text-secondary text-sm leading-relaxed">This form prepares an email in your mail app. Review it and send it there, or email me directly using the address shown.</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
